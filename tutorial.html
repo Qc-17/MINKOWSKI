@@ -44,7 +44,7 @@ footer{border-top:1px solid var(--border);padding-top:22px;color:var(--dim);font
 <h1>Impara MINKOWSKI.</h1>
 <p class="lead">Un linguaggio minimale in cui ogni riga ha una doppia natura: è istruzione, ma può anche essere una cella di memoria. Il programma è la memoria stessa.</p>
 <nav class="contents"><strong>IN QUESTA GUIDA</strong><ul>
-<li><a href="#idea">L'idea fondamentale</a></li><li><a href="#struttura">Programma e righe</a></li><li><a href="#output">Output e input</a></li><li><a href="#memoria">Memoria e riferimenti</a></li><li><a href="#calcolo">Espressioni</a></li><li><a href="#salti">Salti e ritorni</a></li><li><a href="#condizioni">Condizioni</a></li><li><a href="#controllo">Controllo dell'output</a></li><li><a href="#commenti">Blocchi ignorati</a></li><li><a href="#esempi">Programmi completi</a></li><li><a href="#regole">Riepilogo</a></li>
+<li><a href="#idea">L'idea fondamentale</a></li><li><a href="#struttura">Programma e righe</a></li><li><a href="#output">Output e input</a></li><li><a href="#memoria">Memoria e riferimenti</a></li><li><a href="#calcolo">Espressioni</a></li><li><a href="#salti">Salti e ritorni</a></li><li><a href="#condizioni">Condizioni</a></li><li><a href="#controllo">Controllo dell'output</a></li><li><a href="#commenti">Blocchi ignorati</a></li><li><a href="#esempi">Programmi completi</a></li><li><a href="#ordinamenti">Algoritmi di ordinamento</a></li><li><a href="#regole">Riepilogo</a></li>
 </ul></nav>
 
 <section id="idea"><h2>1. L'idea fondamentale</h2>
@@ -178,7 +178,17 @@ Nemmeno questa
 <p>Il programma usa alcune righe come celle di memoria e un salto per ripetere il calcolo. Puoi caricare gli esempi direttamente dall'IDE e modificarli.</p>
 </section>
 
-<section id="regole"><h2>11. Riepilogo rapido</h2>
+<section id="ordinamenti"><h2>11. Algoritmi di ordinamento negli esempi</h2>
+<p>Nell'IDE trovi tre programmi dimostrativi: <strong>Bubble sort</strong>, <strong>Insertion sort</strong> e <strong>Merge sort</strong>. Ognuno ordina quattro valori e stampa il risultato in ordine crescente.</p>
+<ul>
+<li><strong>Bubble sort:</strong> confronta coppie adiacenti e scambia i valori quando sono nell'ordine sbagliato. Ripete le passate finché tutti i valori risultano ordinati.</li>
+<li><strong>Insertion sort:</strong> prende un elemento alla volta e lo inserisce nella posizione corretta nella parte già ordinata.</li>
+<li><strong>Merge sort:</strong> ordina due coppie di valori e poi fonde le due sequenze ordinate in un'unica sequenza.</li>
+</ul>
+<div class="note">Questi esempi sono volutamente dimensionati su quattro celle. Nell'attuale MINKOWSKI i riferimenti puntano a righe con indice esplicito, non esiste ancora un accesso indiretto del tipo “leggi la cella indicata da una variabile”. Perciò gli esempi mostrano la logica dei tre algoritmi su una dimensione fissa, senza fingere di avere array dinamici.</div>
+</section>
+
+<section id="regole"><h2>12. Riepilogo rapido</h2>
 <table><thead><tr><th>Sintassi</th><th>Azione</th></tr></thead><tbody>
 <tr><td><code>&gt;testo</code></td><td>Stampa il testo o il valore risolto.</td></tr>
 <tr><td>Riga vuota</td><td>Richiede input e lo memorizza nella riga.</td></tr>
