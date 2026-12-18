@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MINKOWSKI · Tutorial</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark;--bg:#0b1020;--surface:#111a2d;--panel:#0e1728;--border:#24334d;--cyan:#61d9e8;--green:#77e0a1;--amber:#f2c879;--text:#e1e9f4;--muted:#91a4bd;--dim:#60748e;--font:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{background:var(--bg);color:var(--text);font:14px/1.75 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;background:#111a2dee;backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px max(20px,calc((100% - 1040px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font:800 15px var(--font);letter-spacing:3px;color:var(--cyan)}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+.back{border:1px solid var(--border);border-radius:9px;padding:8px 12px;font:11px var(--font);color:var(--text)}
+main{max-width:900px;margin:0 auto;padding:48px 24px 90px}
+.eyebrow{color:var(--cyan);font:10px var(--font);letter-spacing:2px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.12;margin:12px 0}
+.lead{font-size:17px;color:var(--muted);max-width:680px}
+nav.contents{margin:30px 0;padding:20px 24px;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+nav.contents strong{display:block;margin-bottom:8px;color:var(--amber)}
+nav.contents ul{columns:2;padding-left:18px}
+section{margin-top:48px;scroll-margin-top:85px}
+h2{font-size:23px;margin-bottom:12px}
+h3{font-size:16px;margin:22px 0 8px;color:var(--cyan)}
+p{margin:10px 0;color:#c1cede}
+ul,ol{padding-left:24px;color:#c1cede;margin:10px 0}
+li{margin:5px 0}
+code,pre{font-family:var(--font)}
+code{color:var(--amber);background:#17243a;padding:2px 5px;border-radius:4px}
+pre{overflow:auto;background:#080f1c;border:1px solid var(--border);border-radius:11px;padding:16px;margin:13px 0;color:var(--green);font-size:12px;line-height:1.8}
+.note{padding:14px 16px;border-left:3px solid var(--cyan);background:#122335;border-radius:0 9px 9px 0;margin:16px 0;color:#c9d8e8}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:13px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--cyan);font-weight:700}
+footer{border-top:1px solid var(--border);padding-top:22px;color:var(--dim);font:10px var(--font);margin-top:55px}
+@media(max-width:600px){main{padding:32px 17px 60px}nav.contents ul{columns:1}header{padding:12px 16px}}
+</style>
+</head>
+<body>
+<header><div class="brand">MINKOWSKI <span style="color:var(--dim);font-weight:400;letter-spacing:1px">/ MANUALE</span></div><a class="back" href="ide.html">← TORNA ALL'IDE</a></header>
+<main>
+<div class="eyebrow">GUIDA UFFICIALE · INTRODUZIONE AL LINGUAGGIO</div>
+<h1>Impara MINKOWSKI.</h1>
+<p class="lead">Un linguaggio minimale in cui ogni riga ha una doppia natura: è istruzione, ma può anche essere una cella di memoria. Il programma è la memoria stessa.</p>
+<nav class="contents"><strong>IN QUESTA GUIDA</strong><ul>
+<li><a href="#idea">L'idea fondamentale</a></li><li><a href="#struttura">Programma e righe</a></li><li><a href="#output">Output e input</a></li><li><a href="#memoria">Memoria e riferimenti</a></li><li><a href="#calcolo">Espressioni</a></li><li><a href="#salti">Salti e ritorni</a></li><li><a href="#condizioni">Condizioni</a></li><li><a href="#controllo">Controllo dell'output</a></li><li><a href="#commenti">Blocchi ignorati</a></li><li><a href="#esempi">Programmi completi</a></li><li><a href="#regole">Riepilogo</a></li>
+</ul></nav>
+
+<section id="idea"><h2>1. L'idea fondamentale</h2>
+<p>MINKOWSKI non separa il codice dai dati. Ogni riga del programma occupa una posizione numerata e può essere letta o modificata durante l'esecuzione. Il contatore di programma, indicato con <code>PC</code>, stabilisce quale riga verrà eseguita.</p>
+<p>Le righe sono numerate a partire da 1. Se il programma contiene dieci righe, la prima è la riga 1 e l'ultima è la riga 10.</p>
+<div class="note">Una riga può contenere un dato, produrre un output, chiedere un input, modificare un'altra riga oppure cambiare il flusso di esecuzione.</div>
+</section>
+
+<section id="struttura"><h2>2. Programma e righe</h2>
+<p>Un programma è una sequenza di righe. Le righe che non corrispondono a una particolare istruzione vengono trattate come dati: non producono effetti da sole.</p>
+<pre>1  42
+2  Ciao
+3  3.14
+4  &gt;Benvenuto!</pre>
+<p>In questo esempio le prime tre righe sono celle di memoria; la quarta produce un output. Una riga vuota, invece, non è semplicemente una riga senza contenuto: durante l'esecuzione richiede un input.</p>
+</section>
+
+<section id="output"><h2>3. Output e input</h2>
+<h3>Stampare un valore: <code>&gt;</code></h3>
+<p>Il simbolo <code>&gt;</code> all'inizio della riga stampa il contenuto che segue. Le espressioni e i riferimenti vengono risolti prima della stampa.</p>
+<pre>&gt;Ciao, mondo!
+&gt;42
+&gt;3 + 4</pre>
+<p>L'output sarà rispettivamente <code>Ciao, mondo!</code>, <code>42</code> e <code>7</code>.</p>
+<h3>Leggere un valore: riga vuota</h3>
+<p>Quando il programma raggiunge una riga vuota, si ferma e attende che l'utente inserisca un valore. Il valore inserito sostituisce quella stessa riga in memoria e l'esecuzione prosegue dalla riga successiva.</p>
+<pre>&gt;Come ti chiami?
+ 
+&gt;Ciao, #2!</pre>
+<p>Se l'utente scrive <code>Mirko</code>, la riga 2 diventa <code>Mirko</code> e il programma stampa <code>Ciao, Mirko!</code>.</p>
+<div class="note">Per usare una riga vuota come input, lasciala davvero vuota. Una riga contenente spazi viene considerata vuota dopo la rimozione degli spazi iniziali e finali.</div>
+</section>
+
+<section id="memoria"><h2>4. Memoria e riferimenti</h2>
+<h3>Leggere una riga: <code>#N</code></h3>
+<p>La forma <code>#N</code> richiama il contenuto della riga numero N. Il riferimento è ricorsivo: se la riga richiamata contiene a sua volta un riferimento, anche quello viene risolto.</p>
+<pre>1  Ciao
+2  #1, mondo!
+3  &gt;#2</pre>
+<p>Il risultato è <code>Ciao, mondo!</code>. Il riferimento <code>#1</code> viene sostituito con il contenuto della prima riga.</p>
+<h3>Modificare una riga: <code>#(N:contenuto)</code></h3>
+<p>Questa istruzione scrive un nuovo valore nella riga N. Il contenuto può includere riferimenti ed espressioni.</p>
+<pre>1  10
+2  #(1:#1 + 5)
+3  &gt;#1</pre>
+<p>La riga 2 modifica la riga 1 da <code>10</code> a <code>15</code>; la riga 3 stampa <code>15</code>.</p>
+<h3>Il carattere di escape: <code>\#</code></h3>
+<p>Per scrivere un riferimento come testo letterale, anteponi una barra inversa. Per esempio, <code>\#3</code> viene interpretato come il testo <code>#3</code>, non come il contenuto della riga 3.</p>
+<h3>La stringa vuota: <code>%</code></h3>
+<p>Una riga contenente soltanto <code>%</code> rappresenta una stringa vuota. È utile quando vuoi memorizzare un valore vuoto senza attivare la richiesta di input.</p>
+</section>
+
+<section id="calcolo"><h2>5. Espressioni matematiche e logiche</h2>
+<p>Quando un contenuto è composto esclusivamente da numeri, spazi, parentesi e operatori ammessi, MINKOWSKI prova a valutarlo come espressione. I risultati booleani vengono rappresentati con <code>1</code> (vero) e <code>0</code> (falso).</p>
+<table><thead><tr><th>Operatori</th><th>Significato</th><th>Esempio</th></tr></thead><tbody>
+<tr><td><code>+</code> <code>-</code></td><td>Addizione e sottrazione</td><td><code>8 - 3</code> → 5</td></tr>
+<tr><td><code>*</code> <code>/</code></td><td>Moltiplicazione e divisione</td><td><code>6 * 4</code> → 24</td></tr>
+<tr><td><code>!</code></td><td>Negazione logica unaria</td><td><code>!0</code> → 1</td></tr>
+<tr><td><code>=</code> <code>~</code></td><td>Uguale e diverso</td><td><code>5 = 5</code> → 1</td></tr>
+<tr><td><code>&gt;</code> <code>&lt;</code></td><td>Maggiore e minore</td><td><code>3 &lt; 8</code> → 1</td></tr>
+<tr><td><code>&gt;=</code> <code>&lt;=</code></td><td>Maggiore/minore o uguale</td><td><code>4 &gt;= 4</code> → 1</td></tr>
+<tr><td><code>&amp;</code> <code>|</code></td><td>AND e OR logici</td><td><code>1 &amp; 0</code> → 0</td></tr>
+</tbody></table>
+<h3>Priorità degli operatori</h3>
+<p>Dalla priorità più alta alla più bassa:</p>
+<ol><li><code>!</code> negazione unaria</li><li><code>*</code>, <code>/</code></li><li><code>+</code>, <code>-</code></li><li><code>=</code>, <code>~</code></li><li><code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></li><li><code>&amp;</code></li><li><code>|</code></li></ol>
+<p>Le parentesi tonde permettono di rendere esplicito l'ordine di calcolo. Le espressioni che contengono caratteri non numerici vengono trattate come stringhe.</p>
+</section>
+
+<section id="salti"><h2>6. Salti e ritorni</h2>
+<h3>Salto e chiamata: <code>@N</code></h3>
+<p>L'istruzione <code>@N</code> salva come indirizzo di ritorno la riga immediatamente successiva e sposta il PC alla riga N. È quindi utilizzabile per saltare a una parte del programma o per richiamare una subroutine.</p>
+<h3>Ritorno: <code>*</code></h3>
+<p>L'istruzione <code>*</code> torna all'ultimo indirizzo salvato da <code>@N</code>. Se non è mai stato eseguito un salto <code>@N</code>, il programma termina.</p>
+<div class="note">MINKOWSKI dispone di un solo indirizzo di ritorno, non di uno stack di chiamate. Un nuovo <code>@N</code> sovrascrive l'indirizzo precedente. Il ritorno non cancella l'indirizzo salvato.</div>
+<pre>@4
+&gt;Questa riga viene raggiunta dopo il ritorno
+@6
+&gt;Subroutine
+*</pre>
+<p>Questo frammento illustra il meccanismo, ma il ritorno ripete il percorso salvato: per evitare cicli involontari, progetta con attenzione le righe successive alla chiamata.</p>
+</section>
+
+<section id="condizioni"><h2>7. Condizioni</h2>
+<p>La forma <code>? condizione : @N</code> esegue un salto condizionato. Se la condizione è vera (diversa da zero), il PC viene spostato alla riga N; altrimenti si passa alla riga successiva.</p>
+<pre>1  1
+2  ? #1 - 5 : @4
+3  &gt;Non ancora arrivato a 5
+4  &gt;La condizione era vera</pre>
+<p>La condizione viene valutata come espressione numerica o logica. Puoi usare riferimenti come <code>#1</code> e gli operatori descritti nella sezione precedente.</p>
+</section>
+
+<section id="controllo"><h2>8. Attivare e disattivare l'output</h2>
+<p>Una riga contenente soltanto <code>~</code> inverte lo stato dell'output. Quando l'output è disattivato, le istruzioni <code>&gt;</code> vengono comunque eseguite e il PC avanza, ma il testo non viene mostrato.</p>
+<pre>&gt;Questo si vede
+~
+&gt;Questo è nascosto
+~
+&gt;Questo si vede di nuovo</pre>
+</section>
+
+<section id="commenti"><h2>9. Blocchi ignorati</h2>
+<p>Una riga contenente soltanto <code>#</code> apre un blocco ignorato. Tutte le righe successive vengono saltate fino alla successiva riga contenente soltanto <code>#</code>.</p>
+<pre>&gt;Inizio
+#
+Questa riga non viene eseguita
+Nemmeno questa
+#
+&gt;Fine</pre>
+<p>Il simbolo <code>#</code> isolato ha quindi una funzione diversa dai riferimenti <code>#N</code> e dalle modifiche <code>#(N:...)</code>.</p>
+</section>
+
+<section id="esempi"><h2>10. Programmi completi</h2>
+<h3>Hello World</h3><pre>&gt;Hello, world!</pre>
+<h3>Contatore da 1 a 5</h3><pre>1
+#(2:#2 + 1)
+&gt;#2
+? #2 - 5 : @3</pre>
+<p>La riga 1 è il punto di partenza del programma; la riga 2 aggiorna la cella 2, la riga 3 stampa il valore e la condizione controlla il ciclo.</p>
+<h3>Fibonacci (primi dieci termini)</h3><pre>@6
+0
+1
+0
+0
+&gt;#2
+#(4:#2 + #3)
+#(2:#3)
+#(3:#4)
+#(5:#5 + 1)
+? #5 - 10 : @6</pre>
+<p>Il programma usa alcune righe come celle di memoria e un salto per ripetere il calcolo. Puoi caricare gli esempi direttamente dall'IDE e modificarli.</p>
+</section>
+
+<section id="regole"><h2>11. Riepilogo rapido</h2>
+<table><thead><tr><th>Sintassi</th><th>Azione</th></tr></thead><tbody>
+<tr><td><code>&gt;testo</code></td><td>Stampa il testo o il valore risolto.</td></tr>
+<tr><td>Riga vuota</td><td>Richiede input e lo memorizza nella riga.</td></tr>
+<tr><td><code>#N</code></td><td>Legge il contenuto della riga N.</td></tr>
+<tr><td><code>#(N:valore)</code></td><td>Scrive valore nella riga N.</td></tr>
+<tr><td><code>\#N</code></td><td>Scrive il riferimento come testo letterale.</td></tr>
+<tr><td><code>%</code></td><td>Rappresenta una stringa vuota.</td></tr>
+<tr><td><code>@N</code></td><td>Salva il ritorno e salta alla riga N.</td></tr>
+<tr><td><code>*</code></td><td>Torna all'ultimo indirizzo salvato, oppure termina.</td></tr>
+<tr><td><code>? cond : @N</code></td><td>Salta a N se la condizione è vera.</td></tr>
+<tr><td><code>~</code></td><td>Attiva/disattiva l'output.</td></tr>
+<tr><td><code>#</code></td><td>Apre/chiude un blocco ignorato.</td></tr>
+</tbody></table>
+<div class="note">Il modo migliore per imparare è sperimentare: carica un esempio nell'IDE, eseguilo con STEP e osserva come cambiano il contatore di programma e la memoria.</div>
+</section>
+<footer>MINKOWSKI · MANUALE DEL LINGUAGGIO · Torna all'<a href="ide.html">ambiente di sviluppo</a>.</footer>
+</main>
+</body>
+</html>
