@@ -11,7 +11,31 @@
 :root{color-scheme:dark;--bg:#0b1020;--surface:#111a2d;--panel:#0e1728;--border:#24334d;--border2:#344968;--cyan:#61d9e8;--cyan-d:#2b8798;--green:#77e0a1;--green-d:#15372c;--orange:#ff9b72;--amber:#f2c879;--violet:#b8a0ff;--text:#e1e9f4;--muted:#91a4bd;--dim:#60748e;--font:ui-monospace,SFMono-Regular,Consolas,monospace}
 html,body{height:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:13px}
 body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.app-sidebar{position:fixed;inset:0 auto 0 0;width:218px;background:#0d1729;border-right:1px solid var(--border);padding:22px 14px;display:flex;flex-direction:column;gap:8px;z-index:5}
+.sidebar-brand{padding:0 10px 22px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.sidebar-brand strong{display:block;color:var(--cyan);font-size:15px;letter-spacing:3px}
+.sidebar-brand span{display:block;color:var(--dim);font-size:9px;letter-spacing:1px;margin-top:5px}
+.nav-caption{padding:12px 10px 5px;color:var(--dim);font-size:9px;letter-spacing:1.5px}
+.nav-link{display:flex;align-items:center;gap:11px;width:100%;min-height:43px;padding:10px 12px;border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;text-decoration:none;border-radius:10px;font-size:11px;letter-spacing:.3px}
+.nav-link:hover,.nav-link.active{background:#172a40;border-color:#29445d;color:var(--cyan)}
+.nav-icon{width:20px;text-align:center;font-size:15px}
+.nav-examples{display:none;padding:4px 0 6px 30px}
+.nav-examples.open{display:block}
+.nav-examples select{width:100%;max-width:none}
+.sidebar-spacer{flex:1}
+.sidebar-note{padding:12px 10px;color:var(--dim);font-size:9px;line-height:1.7;border-top:1px solid var(--border)}
+.app-main{margin-left:218px;min-width:0;flex:1;display:flex;flex-direction:column;overflow:hidden}
+.menu-toggle{display:none}
+@media(max-width:680px){
+ .app-sidebar{transform:translateX(-100%);transition:transform .22s ease;box-shadow:18px 0 40px #0008;width:min(78vw,270px)}
+ body.sidebar-open .app-sidebar{transform:translateX(0)}
+ .app-main{margin-left:0}
+ .menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:40px;padding:8px}
+ header{margin-left:0!important;width:100%!important}
+ main{margin-left:0!important}
+}
 header{display:flex;align-items:center;gap:14px;padding:12px 18px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;flex-wrap:wrap;z-index:2}
+.app-main header{width:100%}
 .brand{display:flex;flex-direction:column;gap:3px;min-width:160px}.brand-name{font-size:16px;font-weight:800;letter-spacing:4px;color:var(--cyan)}.brand-sub{font-size:9px;letter-spacing:1.5px;color:var(--muted)}
 .sep{width:1px;height:30px;background:var(--border2)}
 .controls{display:flex;gap:6px;align-items:center}
@@ -23,8 +47,8 @@ button:disabled{opacity:.35;cursor:not-allowed;transform:none}
 .examples-wrap,.toggles-wrap,.speed-wrap{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px;letter-spacing:.6px}
 select{min-height:36px;max-width:190px;padding:7px 10px;border:1px solid var(--border2);border-radius:9px;background:#17243a;color:var(--text);outline:none}
 select:focus,button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.toggles-wrap{gap:12px}.toggle-item{display:flex;align-items:center;gap:6px;cursor:pointer}.toggle-checkbox{width:16px;height:16px;accent-color:var(--cyan)}.toggle-item label{cursor:pointer}
-.speed-wrap{margin-left:auto}.speed-wrap.hidden{display:none!important}input[type=range]{width:82px;accent-color:var(--cyan)}#speed-val{width:30px;color:var(--cyan)}
+.toggles-wrap{gap:8px}.toggle-item{display:flex;align-items:center;gap:8px;cursor:pointer;padding:7px 10px;border:1px solid var(--border);border-radius:11px;background:#121f33;color:var(--muted);transition:.2s}.toggle-item:has(.toggle-checkbox:checked){border-color:#347e85;background:#12313a;color:var(--cyan)}.toggle-checkbox{appearance:none;width:27px;height:15px;border-radius:20px;background:#34445b;position:relative;cursor:pointer;transition:.2s}.toggle-checkbox:after{content:'';position:absolute;width:11px;height:11px;left:2px;top:2px;border-radius:50%;background:#a7b5c8;transition:.2s}.toggle-checkbox:checked{background:#267985}.toggle-checkbox:checked:after{left:14px;background:white}.toggle-item label{cursor:pointer;font-size:10px;font-weight:700;letter-spacing:.5px}
+.speed-wrap{margin-left:auto;display:flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid var(--border);border-radius:11px;background:#121f33}.speed-wrap.hidden{display:none!important}input[type=range]{width:82px;accent-color:var(--cyan)}#speed-val{width:34px;color:var(--cyan);font-weight:800}
 .status{padding:7px 10px;border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:10px;letter-spacing:1px;white-space:nowrap;background:#0d1728}.status.run{color:var(--green);border-color:#326b55;background:var(--green-d)}.status.step{color:var(--amber);border-color:#806c43}.status.error{color:var(--orange);border-color:#85513f}
 main{flex:1;display:flex;overflow:hidden;min-height:0;min-width:0;padding:12px;gap:12px}
 .editor-wrap,.right-pane{min-width:0;min-height:0;border:1px solid var(--border);border-radius:13px;overflow:hidden;background:var(--panel)}
@@ -69,8 +93,28 @@ main{flex:1;display:flex;overflow:hidden;min-height:0;min-width:0;padding:12px;g
 </style>
 </head>
 <body>
-
+<aside class="app-sidebar" aria-label="Navigazione principale">
+  <div class="sidebar-brand"><strong>MINKOWSKI</strong><span>LANGUAGE WORKSPACE</span></div>
+  <div class="nav-caption">WORKSPACE</div>
+  <a class="nav-link active" href="index.html"><span class="nav-icon">⌨</span> Editor</a>
+  <a class="nav-link" href="tutorial.html"><span class="nav-icon">◇</span> Tutorial del linguaggio</a>
+  <button class="nav-link" type="button" id="nav-examples"><span class="nav-icon">▤</span> Carica un esempio <span style="margin-left:auto">⌄</span></button>
+  <div class="nav-examples" id="nav-examples-list">
+    <select id="examples" aria-label="Scegli un esempio">
+      <option value="">Scegli un esempio…</option>
+      <option value="hello">Hello World</option>
+      <option value="counter">Contatore 1–5</option>
+      <option value="input">Saluto</option>
+      <option value="selfmod">Auto-modifica</option>
+      <option value="fib">Fibonacci</option>
+    </select>
+  </div>
+  <div class="sidebar-spacer"></div>
+  <div class="sidebar-note">Un linguaggio minimale.<br>Un programma, una memoria.</div>
+</aside>
+<div class="app-main">
 <header>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Apri navigazione">☰</button>
   <div class="brand">
     <div class="brand-name">MINKOWSKI</div>
     <div class="brand-sub">MINIMALIST KODING WRITING SYSTEM</div>
@@ -81,17 +125,7 @@ main{flex:1;display:flex;overflow:hidden;min-height:0;min-width:0;padding:12px;g
     <button id="btn-stop" disabled>⏹ STOP</button>
     <button id="btn-reset">↺ RESET</button>
   </div>
-  <div class="examples-wrap">
-    ESEMPI
-    <select id="examples">
-      <option value="">── scegli ──</option>
-      <option value="hello">Hello World</option>
-      <option value="counter">Contatore 1–5</option>
-      <option value="input">Saluto</option>
-      <option value="selfmod">Auto-modifica</option>
-      <option value="fib">Fibonacci</option>
-    </select>
-  </div>
+
   <div class="toggles-wrap">
     <div class="toggle-item">
       <input type="checkbox" id="toggle-speed" class="toggle-checkbox">
@@ -130,6 +164,7 @@ main{flex:1;display:flex;overflow:hidden;min-height:0;min-width:0;padding:12px;g
     </div>
   </div>
 </main>
+</div>
 
 <script>
 // ── Elements ──────────────────────────────────────────────────────────
@@ -156,6 +191,16 @@ const speedSlider    = document.getElementById('speed');
 const speedVal       = document.getElementById('speed-val');
 const speedWrap      = document.getElementById('speed-wrap');
 const examplesEl     = document.getElementById('examples');
+const navExamples    = document.getElementById('nav-examples');
+const navExamplesList = document.getElementById('nav-examples-list');
+const menuToggle     = document.getElementById('menu-toggle');
+navExamples.addEventListener('click', () => navExamplesList.classList.toggle('open'));
+menuToggle.addEventListener('click', () => document.body.classList.toggle('sidebar-open'));
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('sidebar-open') && !e.target.closest('.app-sidebar') && !e.target.closest('#menu-toggle')) {
+    document.body.classList.remove('sidebar-open');
+  }
+});
 const toggleSpeed    = document.getElementById('toggle-speed');
 const toggleMemory   = document.getElementById('toggle-memory');
 
@@ -466,6 +511,9 @@ examplesEl.addEventListener('change', () => {
   if (v && EXAMPLES[v]) {
     editor.value = EXAMPLES[v];
     resetProgram();
+    navExamplesList.classList.remove('open');
+    document.body.classList.remove('sidebar-open');
+    showMobilePanel('editor');
   }
   examplesEl.value = '';
 });
